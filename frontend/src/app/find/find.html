@@ -1,0 +1,42 @@
+<div class="search-section">
+    <h2>Buscar invitado</h2>
+
+    <div class="search-box">
+        <input [(ngModel)]="dni" placeholder="Ingrese DNI" maxlength="8" />
+        <button (click)="buscar()" [disabled]="!dni">Buscar</button>
+    </div>
+
+    <div *ngIf="resultado && resultado.length > 0">
+        <div *ngFor="let inv of resultado" class="guest-card" [class.usado]="inv.estado === 'usado'">
+
+            <div class="guest-info">
+                <p><strong>Nombre:</strong> {{ inv.nombre }}</p>
+                <p><strong>DNI:</strong> {{ inv.dni }}</p>
+                <p><strong>Teléfono:</strong> {{ inv.telefono }}</p>
+                <p><strong>Evento:</strong> {{ inv.evento }}</p>
+
+                <p>
+                    <strong>Estado:</strong>
+                    <span class="status-badge" [style.background-color]="inv.estado === 'usado' ? '#ffeef0' : '#e6ffed'"
+                        [style.color]="inv.estado === 'usado' ? '#d73a49' : '#28a745'">
+                        {{ inv.estado === 'usado' ? '🔴 Ya ingresó' : '🟢 Disponible' }}
+                    </span>
+                </p>
+            </div>
+
+            <div class="qr-container">
+                <img [src]="'data:image/png;base64,' + inv.qr" alt="Código QR" width="180" />
+
+                <div class="ticket-actions">
+                    <button class="btn-download" (click)="descargarQR()">
+                        📥 DESCARGAR
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="resultado && resultado.length === 0" class="no-results">
+        <p>No se encontraron registros para el DNI: <strong>{{ dni }}</strong> ❌</p>
+    </div>
+</div>

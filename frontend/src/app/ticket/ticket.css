@@ -1,0 +1,80 @@
+.ticket-container {
+  max-width: 650px; /* Más ancho para el formato horizontal */
+  margin: 2rem auto;
+  background: white;
+  border-radius: 15px;
+  display: flex; /* Alinea los elementos de lado a lado */
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* Sección Izquierda: Información */
+.ticket-info {
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  border-right: 2px dashed #ccc; /* Línea de corte vertical */
+  position: relative;
+}
+
+/* Sección Derecha: QR y Botones */
+.ticket-right {
+  width: 250px;
+  background: #fdfdfd;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Círculos de "perforación" arriba y abajo de la línea de corte */
+.ticket-info::before, .ticket-info::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: #e8e8e8; /* Debe ser igual al fondo de tu app */
+  border-radius: 50%;
+  right: -13.5px; /* Centrado sobre la línea dashed */
+}
+
+.ticket-info::before { top: -12.5px; }  /* Círculo superior */
+.ticket-info::after { bottom: -12.5px; } /* Círculo inferior */
+
+.guest-name small {
+  color: #888;
+  letter-spacing: 1px;
+}
+
+.guest-name p {
+  font-size: 1.4rem;
+  margin: 5px 0;
+  color: #222;
+}
+
+.qr-section img {
+  display: block;
+  border: 1px solid #eee;
+  padding: 5px;
+  background: white;
+}
+
+/* Botones más pequeños para el lateral */
+.btn-download {
+  width: 100%;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: sans-serif;
+  font-size: 12px;
+}

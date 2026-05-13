@@ -1,0 +1,30 @@
+<div class="ticket-container">
+  
+  <div class="ticket-info">
+    <div class="ticket-header">
+      <h2 style="margin-top: 0; color: #444;">🎟️ EVENTO 2026</h2>
+    </div>
+    
+    <div class="guest-name">
+      <small>INVITADO:</small>
+      <p><strong>{{ nombre }}</strong></p>
+    </div>
+    
+    <p style="font-size: 12px; color: #666; margin-top: 20px;">
+      Presente este comprobante en la puerta principal.
+    </p>
+  </div>
+
+  <div class="ticket-right">
+    <div *ngIf="qrImage" class="qr-section">
+      <img [src]="qrImage" width="140" alt="QR" />
+    </div>
+
+    <div class="ticket-actions">
+      <button class="btn-download" (click)="descargarQR()">
+        📥 DESCARGAR
+      </button>
+    </div>
+  </div>
+  
+</div>

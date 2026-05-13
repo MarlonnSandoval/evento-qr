@@ -1,0 +1,130 @@
+/* Contenedor Principal */
+.search-section {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h2 {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Barra de Búsqueda */
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  padding: 10px;
+  background: white;
+  border-radius: 12px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.search-box input:focus {
+  border-color: #007bff;
+}
+
+.search-box button {
+  padding: 0 25px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.search-box button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Tarjetas de Resultado */
+.guest-card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  display: grid;
+  grid-template-columns: 1fr 200px; /* Texto a la izquierda, QR a la derecha */
+  gap: 20px;
+  align-items: center;
+  border-left: 6px solid #007bff; /* Decoración lateral */
+}
+
+/* Si está usado, cambiamos el color del borde de la tarjeta */
+.guest-card.usado {
+  border-left-color: #dc3545;
+}
+
+.guest-info p {
+  margin: 8px 0;
+  color: #555;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+.qr-container {
+  text-align: center;
+}
+
+.qr-container img {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 5px;
+  background: #f9f9f9;
+}
+
+/* Mensaje de no resultados */
+.no-results {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 500px) {
+  .guest-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .qr-container img {
+    width: 150px;
+  }
+}
+
+.btn-download {
+  width: 100%;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: sans-serif;
+  font-size: 12px;
+}

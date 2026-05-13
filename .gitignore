@@ -1,0 +1,16 @@
+# Ignorar el entorno virtual de Python
+backend/venv/
+
+# Ignorar las dependencias de Angular
+frontend/node_modules/
+
+# --- Backend ---
+backend/.env
+backend/venv/
+backend/__pycache__/
+
+# --- Frontend (Lo que ya tienes) ---
+node_modules/
+.angular/
+dist/
+# ... resto de tu configuración local

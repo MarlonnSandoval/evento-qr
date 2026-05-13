@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="login-card">
+    <div class="card-header">
+      <h2>Registro al Evento</h2>
+    </div>
+
+    <form class="form" (ngSubmit)="registrar(); $event.preventDefault()">
+      <div class="form-group">
+        <label>Nombre:</label><br>
+        <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nombre Completo" required />
+      </div>
+
+      <div class="form-group">
+        <label>DNI:</label><br>
+        <input type="text" [(ngModel)]="dni" name="dni" placeholder="00000000" required [maxLength]="8"
+          (keypress)="validarNumeros($event)" />
+      </div>
+
+
+
+      <div class="form-group">
+        <label>telefono:</label><br>
+        <input type="text" [(ngModel)]="telefono" name="telefono" placeholder="999 999 999" required maxlength="9"
+          (keypress)="validarNumeros($event)" />
+      </div>
+
+
+
+      <div class="form-group">
+        <label>Evento:</label><br>
+        <select [(ngModel)]="evento_id" name="evento" required [disabled]="!nombre">
+          <option [value]="null" selected disabled>Seleccione un evento</option>
+          <option *ngFor="let e of eventos" [value]="e.id">
+            {{ e.nombre_evento }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <button type="submit" [disabled]="!nombre || !dni || !telefono || !evento_id">Registrarse</button>
+      </div>
+
+    </form>
+  </div>
+</div>

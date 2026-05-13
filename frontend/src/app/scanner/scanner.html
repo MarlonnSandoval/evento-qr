@@ -1,0 +1,29 @@
+<div class="scanner-container">
+  <div class="card">
+    <h2>Control de Acceso</h2>
+    
+    <div class="camara">
+      <button *ngIf="!camaraEncendida" (click)="encenderCamara()" class="btn-encender">
+        Encender Cámara
+      </button>
+
+      <button *ngIf="camaraEncendida" (click)="apagarCamara()" class="btn-apagar">
+        Apagar Cámara
+      </button>
+
+      <div [hidden]="!camaraEncendida" class="visor-wrapper">
+        <video id="video"></video>
+        <p *ngIf="!escaneado">⚡ Apunta al código QR...</p>
+      </div>
+
+      <div *ngIf="resultado" class="alert">
+        <h3>{{ resultado.message }}</h3>
+        <p *ngIf="resultado.nombre"><strong>Invitado:</strong> {{ resultado.nombre }}</p>
+
+        <button (click)="resultado = null; escaneado = false;" style="background: #333; color: white; margin-top: 10px;">
+          Escanear Siguiente
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
